@@ -99,6 +99,12 @@ resource "aws_eip_association" "web" {
   allocation_id       = aws_eip.web.id
   instance_id         = var.active_color == "green" ? module.web_green.id : data.aws_instance.blue.id
   allow_reassociation = true
+
+  # The imported association reports allow_reassociation as null, which would
+  # force a replacement (and drop the EIP from blue) on adoption.
+  lifecycle {
+    ignore_changes = [allow_reassociation]
+  }
 }
 
 import {
