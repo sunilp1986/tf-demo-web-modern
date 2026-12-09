@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in from the legacy stack outputs.
+security_group_id  = "sg-xxxxxxxx"
+eip_allocation_id  = "eipalloc-xxxxxxxx"
+eip_association_id = "eipassoc-xxxxxxxx"
+active_color       = "blue"
